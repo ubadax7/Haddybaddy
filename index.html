@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hadia ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100svh;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+}
+
+/* Floating corner hearts */
+.corner-heart {
+  position: fixed;
+  font-size: 30px;
+  opacity: 0.6;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.top-left { top: 15px; left: 15px; }
+.top-right { top: 15px; right: 15px; }
+.bottom-left { bottom: 15px; left: 15px; }
+.bottom-right { bottom: 15px; right: 15px; }
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-10px); }
+}
+
+/* PERFECT CENTER POPUP */
+#popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #ff4d6d;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  z-index: 100;
+  width: 90%;
+  max-width: 350px;
+}
+
+#popup h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+#popup button {
+  font-size: 18px;
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yesBtn:hover {
+  background: #ff1e50;
+}
+
+#noBtn {
+  background: #ddd;
+  color: black;
+}
+
+/* Countdown FULL BLACK SCREEN */
+#countdownContainer {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+#countdown {
+  font-size: 120px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Fullscreen Image */
+#scene {
+  position: fixed;
+  inset: 0;
+  background: url('hadia.jpg') center/cover no-repeat;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 2s ease, transform 8s ease;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+/* Effects */
+#effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle, .heart {
+  position: absolute;
+  opacity: 0;
+  animation: floatUp 6s linear forwards;
+}
+
+.sparkle {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+}
+
+.heart {
+  font-size: 18px;
+  color: #ff4d6d;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+}
+
+/* Message */
+#message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  max-width: 90%;
+  padding: 20px;
+  opacity: 0;
+  transition: 2s ease;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 17px;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="corner-heart top-left">❤️</div>
+<div class="corner-heart top-right">❤️</div>
+<div class="corner-heart bottom-left">❤️</div>
+<div class="corner-heart bottom-right">❤️</div>
+
+<div id="popup">
+  <h2>Will you be my Valentine? 💖</h2>
+  <button id="yesBtn">YES</button>
+  <button id="noBtn">NO</button>
+</div>
+
+<div id="countdownContainer">
+  <div id="countdown">10</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9d6d18.mp3?filename=romantic-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<div id="scene"></div>
+<div id="overlay"></div>
+<div id="effects"></div>
+
+<div id="message">
+  <h1>Congratulations, Hadia 🤍</h1>
+  <p>On 25th July 2025, we sent our first message.</p>
+  <p>And somehow that small moment changed everything.</p>
+  <p>On 4th October 2025… you confessed.</p>
+  <p>That day, my world felt chosen.</p>
+  <p>You became my calm, my strength, my safest place.</p>
+  <p>I loved you. I love you. I will always love you.</p>
+  <p><strong>You will always be my favorite person. ❤️</strong></p>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popup");
+const countdownContainer = document.getElementById("countdownContainer");
+const countdownEl = document.getElementById("countdown");
+const music = document.getElementById("music");
+const scene = document.getElementById("scene");
+const overlay = document.getElementById("overlay");
+const message = document.getElementById("message");
+const effects = document.getElementById("effects");
+
+let count = 10;
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  popup.style.display = "none";
+  countdownContainer.style.display = "flex";
+  music.play();
+
+  const timer = setInterval(() => {
+    count--;
+    countdownEl.textContent = count;
+
+    if (count < 0) {
+      clearInterval(timer);
+      startScene();
+    }
+  }, 1000);
+});
+
+function startScene() {
+  countdownContainer.style.display = "none";
+  scene.style.opacity = "1";
+  scene.style.transform = "scale(1)";
+  overlay.style.opacity = "1";
+
+  generateEffects();
+
+  setTimeout(() => {
+    message.style.opacity = "1";
+  }, 3000);
+}
+
+function generateEffects() {
+  for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.bottom = "0px";
+    sparkle.style.animationDelay = Math.random() * 3 + "s";
+    effects.appendChild(sparkle);
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    heart.style.animationDelay = Math.random() * 3 + "s";
+    effects.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
